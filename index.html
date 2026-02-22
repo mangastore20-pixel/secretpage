@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Secret Page</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    background:#111;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.box{
+    text-align:center;
+}
+input{
+    padding:10px;
+    border:none;
+    border-radius:5px;
+}
+button{
+    padding:10px 20px;
+    border:none;
+    background:#00ff99;
+    cursor:pointer;
+    margin-top:10px;
+}
+.success{
+    color:#00ff99;
+    font-size:30px;
+}
+</style>
+</head>
+<body>
+
+<div class="box" id="loginBox">
+    <h1>أدخل الكود</h1>
+    <input type="text" id="code">
+    <br>
+    <button onclick="checkCode()">دخول</button>
+</div>
+
+<script>
+const correctCode = "1234";
+
+function checkCode(){
+    var userCode = document.getElementById("code").value;
+    if(userCode === correctCode){
+        showSuccess();
+    }else{
+        alert("الكود غلط!");
+    }
+}
+
+function showSuccess(){
+    document.body.innerHTML = "<h1 class='success' style='text-align:center;margin-top:40vh;'>تم الدخول بنجاح 🔥</h1>";
+}
+
+// قراءة الكود من الرابط
+const params = new URLSearchParams(window.location.search);
+const idFromURL = params.get("id");
+
+if(idFromURL === correctCode){
+    showSuccess();
+}
+</script>
+
+</body>
+</html>
